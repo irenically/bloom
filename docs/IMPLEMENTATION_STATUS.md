@@ -2,6 +2,8 @@
 
 Last updated: 2027-01-01. No remote database or deployment has been changed.
 
+Repository: `https://github.com/irenically/bloom` (private). Commit `ed3e63f`; GitHub Actions Check passed on the first push. Deployment is pending a hosting choice and backend authorization.
+
 ## Completed in code
 
 - [x] Vite, strict TypeScript, React Router, TanStack Query, Supabase JS, PWA shell.
@@ -40,4 +42,5 @@ Last updated: 2027-01-01. No remote database or deployment has been changed.
 
 - [ ] Local Supabase CLI/Docker stack is not available in the inspected environment.
 - [ ] ChatGPT and Dot end-to-end integration access and production SMTP are unverified.
-- [ ] Git initialization failed with permission denied on `.git`, so no commits could be created.
+- [x] Git initialized and source pushed after workspace Git metadata access was approved.
+- [ ] GitHub Pages requires this private repository to become public or the account to upgrade. Owner-only Sites deployment needs approval to transfer the private source to its hosting repository.
