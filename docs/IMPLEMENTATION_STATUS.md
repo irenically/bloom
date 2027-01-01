@@ -1,8 +1,8 @@
 # Implementation status
 
-Last updated: 2027-01-01. No remote database or deployment has been changed.
+Last updated: 2027-01-01. No remote database has been changed.
 
-Repository: `https://github.com/irenically/bloom` (private). Commit `ed3e63f`; GitHub Actions Check passed on the first push. Deployment is pending a hosting choice and backend authorization.
+Repository: `https://github.com/irenically/bloom` (private). GitHub Actions Check passed on the first two pushes. Owner-only Sites deployment is in progress. A new Bloom Supabase project was authorized only at zero cost, but creation was rejected because the account already has two active free projects.
 
 ## Completed in code
 
@@ -42,5 +42,6 @@ Repository: `https://github.com/irenically/bloom` (private). Commit `ed3e63f`; G
 
 - [ ] Local Supabase CLI/Docker stack is not available in the inspected environment.
 - [ ] ChatGPT and Dot end-to-end integration access and production SMTP are unverified.
+- [ ] A separate Bloom Supabase project cannot be created on the current free plan while two other free projects are active. No existing project was changed.
 - [x] Git initialized and source pushed after workspace Git metadata access was approved.
-- [ ] GitHub Pages requires this private repository to become public or the account to upgrade. Owner-only Sites deployment needs approval to transfer the private source to its hosting repository.
+- [x] GitHub Pages requires this private repository to become public or the account to upgrade. User authorized owner-only Sites/Cloudflare source transfer instead.
