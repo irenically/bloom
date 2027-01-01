@@ -2,7 +2,7 @@
 
 Last updated: 2027-01-01. No remote database has been changed.
 
-Repository: `https://github.com/irenically/bloom` (private). GitHub Actions Check passed on the first two pushes. Owner-only Sites deployment is in progress. A new Bloom Supabase project was authorized only at zero cost, but creation was rejected because the account already has two active free projects.
+Repository: `https://github.com/irenically/bloom` (private). GitHub Actions Check passed on the first two pushes. Owner-only Sites deployment succeeded at `https://bloom-irenically.irena-jureviciute.chatgpt.site`; Sites reports version 1 and owner-only access. A new Bloom Supabase project was authorized only at zero cost, but creation was rejected because the account already has two active free projects.
 
 ## Completed in code
 
@@ -19,11 +19,13 @@ Repository: `https://github.com/irenically/bloom` (private). GitHub Actions Chec
 - [x] Input contract schemas for planned AI operations, with required idempotency keys on writes.
 - [x] GitHub Actions check and manual Pages deployment workflows; Pages deep-link fallback.
 - [x] Production build, ESLint, and 11 unit tests passed.
-- [x] `dist/404.html` generated for Pages fallback; no deployment run.
+- [x] `dist/404.html` generated for Pages fallback; no GitHub Pages deployment run.
+- [x] Owner-only Sites static deployment succeeded; no production backend configured.
 
 ## In progress / unverified
 
 - [ ] Browser runtime and full auth verification. Vite started locally, but the sandbox did not permit a local HTTP fetch.
+- [ ] Live browser verification: automatic approval review blocked opening the owner-only Site because its sign-in redirect reached `auth.openai.com`. Sites deployment status and access policy were verified through the native tool.
 - [ ] Apply migration to local Supabase; verify SQL syntax, RLS isolation, Storage policies, and audit history.
 - [ ] Generate TypeScript types from the local database.
 - [ ] Configure and test Auth with a local user and email recovery.
