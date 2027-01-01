@@ -2,7 +2,7 @@
 
 Last updated: 2027-01-01. No remote database has been changed.
 
-Repository: `https://github.com/irenically/bloom` (private). GitHub Actions Check passed on the first two pushes. Owner-only Sites deployment succeeded at `https://bloom-irenically.irena-jureviciute.chatgpt.site`; Sites reports version 1 and owner-only access. A new Bloom Supabase project was authorized only at zero cost, but creation was rejected because the account already has two active free projects.
+Repository: `https://github.com/irenically/bloom` (private). GitHub Actions Check passed on the first three pushes. Owner-only Sites deployment succeeded at `https://bloom-irenically.irena-jureviciute.chatgpt.site`; Sites confirms owner-only access. A new Bloom Supabase project was authorized only at zero cost, but creation was rejected because the account already has two active free projects.
 
 ## Completed in code
 
