@@ -2,7 +2,7 @@
 
 Last updated: 2027-01-01. No remote database has been changed.
 
-Repository: `https://github.com/irenically/bloom` (private). GitHub Actions Check passed on the first three pushes. Owner-only Sites deployment succeeded at `https://bloom-irenically.irena-jureviciute.chatgpt.site`; Sites confirms owner-only access. A new Bloom Supabase project was authorized only at zero cost, but creation was rejected because the account already has two active free projects.
+Repository: `https://github.com/irenically/bloom` (private). GitHub Actions Check passed on prior pushes. Owner-only Sites deployment succeeded at `https://bloom-irenically.irena-jureviciute.chatgpt.site`; Sites confirms owner-only access. The separate Bloom Supabase project `wacvrjqhcufytjohlzyh` was created at the quoted zero monthly cost after the user authorized pausing `poka-svezhee`. The latter remains paused and may be unavailable to its users.
 
 ## Completed in code
 
@@ -20,15 +20,19 @@ Repository: `https://github.com/irenically/bloom` (private). GitHub Actions Chec
 - [x] GitHub Actions check and manual Pages deployment workflows; Pages deep-link fallback.
 - [x] Production build, ESLint, and 11 unit tests passed.
 - [x] `dist/404.html` generated for Pages fallback; no GitHub Pages deployment run.
-- [x] Owner-only Sites static deployment succeeded; no production backend configured.
+- [x] Owner-only Sites static deployment succeeded; connected redeploy pending Auth configuration.
+- [x] Bloom Supabase project created; initial and hardening migrations applied.
+- [x] All 33 public tables report RLS enabled; private Storage bucket created.
+- [x] Supabase security check reports zero warning-or-higher issues after hardening trigger functions.
+- [x] Transactional RLS test passed for cross-owner reads, updates, deletes, relationships, photo access, and audit history; test fixtures rolled back.
+- [x] Generated TypeScript database types saved in `src/lib/database.types.ts`.
 
 ## In progress / unverified
 
 - [ ] Browser runtime and full auth verification. Vite started locally, but the sandbox did not permit a local HTTP fetch.
 - [ ] Live browser verification: automatic approval review blocked opening the owner-only Site because its sign-in redirect reached `auth.openai.com`. Sites deployment status and access policy were verified through the native tool.
-- [ ] Apply migration to local Supabase; verify SQL syntax, RLS isolation, Storage policies, and audit history.
-- [ ] Generate TypeScript types from the local database.
-- [ ] Configure and test Auth with a local user and email recovery.
+- [ ] Apply migration to local Supabase when Docker and CLI are available; remote migration and RLS verification completed.
+- [ ] Configure and test production Auth with a real user and email recovery. Supabase Dashboard requires manual sign-in in this browser session.
 
 ## Missing for MVP
 
@@ -44,6 +48,6 @@ Repository: `https://github.com/irenically/bloom` (private). GitHub Actions Chec
 
 - [ ] Local Supabase CLI/Docker stack is not available in the inspected environment.
 - [ ] ChatGPT and Dot end-to-end integration access and production SMTP are unverified.
-- [ ] A separate Bloom Supabase project cannot be created on the current free plan while two other free projects are active. No existing project was changed.
+- [x] User authorized pausing `poka-svezhee`; Supabase reports it `INACTIVE`. No tables or data in that project were modified.
 - [x] Git initialized and source pushed after workspace Git metadata access was approved.
 - [x] GitHub Pages requires this private repository to become public or the account to upgrade. User authorized owner-only Sites/Cloudflare source transfer instead.
