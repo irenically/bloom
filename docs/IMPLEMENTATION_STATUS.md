@@ -14,7 +14,7 @@ Repository: `https://github.com/irenically/bloom` (public). GitHub Pages Actions
 - [x] Listed all 13 recurring tracking items in #30 and added an explicit month-end review checklist to #31.
 - [x] Changed Bloom's primary planning links to the private GitHub Project and issue list; hid legacy Supabase plan CRUD routes. Personal tracking remains in Supabase.
 - [x] Pages workflow run `53265227773` completed successfully for the planning UI commit `2766bef`; the public `/bloom/` page loaded the Bloom login screen in the browser. Authenticated navigation was not tested.
-- [x] Redesigned the dashboard around the plan, active habits, upcoming appointments, and four quick actions; simplified visible module links. Build and lint passed locally. This redesign has not yet been visually reviewed in an authenticated browser or deployed.
+- [x] Redesigned the dashboard around the plan, active habits, upcoming appointments, and four quick actions; simplified visible module links. Build, lint, and 11 unit tests passed locally. Pages workflow run `53266295794` completed successfully for commit `12e3961`; authenticated visual review remains open.
 - [ ] Finish review of `Next 30 days`, Board, and Project automation rules.
 - [ ] Implement a secure authenticated read/write bridge for live private GitHub data within Bloom; direct GitHub links are the current working path.
 - [ ] Create or configure all individual recurring trackers from #30 in Bloom and verify end-to-end tracking.
