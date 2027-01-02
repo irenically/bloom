@@ -1,8 +1,20 @@
 # Implementation status
 
-Last updated: 2027-01-01. No remote database has been changed.
+Last updated: 2027-01-02. The separate remote Bloom Supabase project has the initial and hardening migrations applied. The planning repository and Project were updated after user authorization.
 
-Repository: `https://github.com/irenically/bloom` (private). GitHub Actions Check passed on prior pushes. Owner-only Sites deployment succeeded at `https://bloom-irenically.irena-jureviciute.chatgpt.site`; Sites confirms owner-only access. The separate Bloom Supabase project `wacvrjqhcufytjohlzyh` was created at the quoted zero monthly cost after the user authorized pausing `poka-svezhee`. The latter remains paused and may be unavailable to its users.
+Repository: `https://github.com/irenically/bloom` (public). GitHub Pages Actions run `53205240684` succeeded for commit `03f5306`; the live page was not independently fetched. An earlier owner-only Sites deployment also exists. The separate Bloom Supabase project is `wacvrjqhcufytjohlzyh`. The user authorized pausing `poka-svezhee` to create it; that project remains paused.
+
+## GitHub planning remediation
+
+- [x] Compared the approved January attachment with all 30 existing issues #2–31. Coverage and remaining gaps are recorded in [GITHUB_PLAN_AUDIT.md](GITHUB_PLAN_AUDIT.md).
+- [x] Updated all 30 existing issue descriptions in place with actions and completion criteria; no duplicate issue created.
+- [x] Set and read back Project Category, Priority, and relevant January start/due dates for all 30.
+- [x] Linked six goals to 22 existing sub-issues and verified the links in GitHub UI.
+- [x] Listed all 13 recurring tracking items in #30 and added an explicit month-end review checklist to #31.
+- [x] Changed Bloom's primary planning links to the private GitHub Project and issue list; hid legacy Supabase plan CRUD routes. Personal tracking remains in Supabase.
+- [ ] Configure native GitHub issue types and finish Project view/workflow review.
+- [ ] Implement a secure authenticated read/write bridge for live private GitHub data within Bloom; direct GitHub links are the current working path.
+- [ ] Create or configure all individual recurring trackers from #30 in Bloom and verify end-to-end tracking.
 
 ## Completed in code
 
@@ -19,7 +31,7 @@ Repository: `https://github.com/irenically/bloom` (private). GitHub Actions Chec
 - [x] Input contract schemas for planned AI operations, with required idempotency keys on writes.
 - [x] GitHub Actions check and manual Pages deployment workflows; Pages deep-link fallback.
 - [x] Production build, ESLint, and 11 unit tests passed.
-- [x] `dist/404.html` generated for Pages fallback; no GitHub Pages deployment run.
+- [x] `dist/404.html` generated for Pages fallback; a GitHub Pages workflow run succeeded for an earlier commit.
 - [x] Owner-only Sites static deployment succeeded; connected redeploy pending Auth configuration.
 - [x] Bloom Supabase project created; initial and hardening migrations applied.
 - [x] All 33 public tables report RLS enabled; private Storage bucket created.
@@ -29,7 +41,7 @@ Repository: `https://github.com/irenically/bloom` (private). GitHub Actions Chec
 
 ## In progress / unverified
 
-- [ ] Browser runtime and full auth verification. Vite started locally, but the sandbox did not permit a local HTTP fetch.
+- [ ] Browser runtime and full auth verification.
 - [ ] Live browser verification: automatic approval review blocked opening the owner-only Site because its sign-in redirect reached `auth.openai.com`. Sites deployment status and access policy were verified through the native tool.
 - [ ] Apply migration to local Supabase when Docker and CLI are available; remote migration and RLS verification completed.
 - [ ] Configure and test production Auth with a real user and email recovery. Supabase Dashboard requires manual sign-in in this browser session.
@@ -50,4 +62,4 @@ Repository: `https://github.com/irenically/bloom` (private). GitHub Actions Chec
 - [ ] ChatGPT and Dot end-to-end integration access and production SMTP are unverified.
 - [x] User authorized pausing `poka-svezhee`; Supabase reports it `INACTIVE`. No tables or data in that project were modified.
 - [x] Git initialized and source pushed after workspace Git metadata access was approved.
-- [x] GitHub Pages requires this private repository to become public or the account to upgrade. User authorized owner-only Sites/Cloudflare source transfer instead.
+- [x] User later authorized making the Bloom source repository public for GitHub Pages. The private planning repository remains private.

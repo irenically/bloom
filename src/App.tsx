@@ -4,7 +4,6 @@ import {
   Navigate,
   Route,
   Routes,
-  useNavigate,
   useParams,
 } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -29,6 +28,8 @@ import { localDate, moneyTotal, planSuggestions, validTimeZone, weeklyReview } f
 import { registerSW } from 'virtual:pwa-register';
 
 type Row = Record<string, unknown> & { id: string };
+const githubProjectUrl = import.meta.env.VITE_GITHUB_PROJECT_URL || "https://github.com/users/irenically/projects/1";
+const githubIssuesUrl = import.meta.env.VITE_GITHUB_ISSUES_URL || "https://github.com/irenically/hot-girl-project/issues";
 type Field = {
   key: string;
   label: string;
@@ -699,19 +700,11 @@ function ResetPassword(){
   return <main className="auth"><div className="auth-card"><h1>Новый пароль</h1><form onSubmit={submit}><label>Новый пароль<input type="password" autoComplete="new-password" required minLength={8} value={password} onChange={event=>setPassword(event.target.value)}/></label><button className="primary" type="submit">Сохранить пароль</button></form>{message&&<p role="status">{message}</p>}</div></main>
 }
 function Dashboard() {
-  const tasks = useRows("tasks"),
-    habits = useRows("habits"),
+  const habits = useRows("habits"),
     appointments = useRows("appointments"),
-    goals = useRows("goals"),
     preferences = useRows("user_preferences");
   const savedTimeZone=String(preferences.data?.[0]?.time_zone||'Europe/Vilnius');
   const timeZone=validTimeZone(savedTimeZone)?savedTimeZone:'Europe/Vilnius';
-  const today = localDate(timeZone);
-  const navigate = useNavigate();
-  const due = (tasks.data || []).filter(
-    (t) => t.planned_date === today || t.due_date === today,
-  );
-  const overdue = planSuggestions((tasks.data || []) as never, today);
   return (
     <>
       <Header
@@ -727,7 +720,7 @@ function Dashboard() {
         <p>Выбирайте то, что поддержит вас сегодня.</p>
         <button
           className="light-button"
-          onClick={() => navigate("/module/tasks")}
+          onClick={() => window.open(githubProjectUrl, "_blank", "noopener,noreferrer")}
         >
           Открыть план <ChevronRight size={17} />
         </button>
@@ -736,23 +729,9 @@ function Dashboard() {
         <section className="panel">
           <div className="section-title">
             <h2>На сегодня</h2>
-            <NavLink to="/module/tasks">
-              Все задачи <ChevronRight size={15} />
-            </NavLink>
+            <a href={githubIssuesUrl} target="_blank" rel="noopener noreferrer">Все задачи <ChevronRight size={15} /></a>
           </div>
-          {due.length ? (
-            due.map((t) => (
-              <div className="item" key={t.id}>
-                <span className="dot" />
-                <div>
-                  <strong>{String(t.title)}</strong>
-                  <small>{labels[String(t.status)] || String(t.status)}</small>
-                </div>
-              </div>
-            ))
-          ) : (
-            <Empty text="На сегодня задач нет. Оставьте место для отдыха или добавьте важное дело." />
-          )}
+          <p>Актуальный план и статусы задач хранятся в GitHub Project. Откройте проект, чтобы увидеть дела на сегодня.</p>
         </section>
         <section className="panel">
           <div className="section-title">
@@ -808,25 +787,9 @@ function Dashboard() {
         <section className="panel">
           <div className="section-title">
             <h2>В фокусе</h2>
-            <NavLink to="/module/goals">
-              Все цели <ChevronRight size={15} />
-            </NavLink>
+            <a href={githubProjectUrl} target="_blank" rel="noopener noreferrer">Все цели <ChevronRight size={15} /></a>
           </div>
-          {goals.data
-            ?.filter((g) => g.status === "active")
-            .slice(0, 3)
-            .map((g) => (
-              <div className="item" key={g.id}>
-                <span className="dot sage" />
-                <strong>{String(g.title)}</strong>
-              </div>
-            ))}
-          {!goals.data?.length && (
-            <Empty text="Опишите цель, которая важна именно вам." />
-          )}
-          {overdue.length > 0 && (
-            <div className="attention"><strong>{overdue.length} задач требуют внимания</strong>{overdue.slice(0,2).map(item=><p key={item.entity_id}>{item.reason}. {item.proposed_change}.</p>)}</div>
-          )}
+          <p>Цели и сроки января ведутся в GitHub. Личные результаты остаются здесь, в Bloom.</p>
         </section>
       </div>
     </>
@@ -835,14 +798,8 @@ function Dashboard() {
 function Hub({ kind }: { kind: "plan" | "progress" | "profile" | "calendar" }) {
   const groups: Record<string, [string, string][]> = {
     plan: [
-      ["programs", "Программы"],
-      ["categories", "Категории"],
-      ["goals", "Цели"],
-      ["tasks", "Задачи"],
       ["habits", "Привычки"],
       ["habit_logs", "История привычек"],
-      ["milestones", "Этапы целей"],
-      ["suggestions", "Предложения"],
     ],
     progress: [
       ["photos", "Фотографии"],
@@ -863,7 +820,6 @@ function Hub({ kind }: { kind: "plan" | "progress" | "profile" | "calendar" }) {
     ],
     calendar: [
       ["appointments", "Записи"],
-      ["tasks", "Задачи"],
     ],
   };
   return (
@@ -880,6 +836,10 @@ function Hub({ kind }: { kind: "plan" | "progress" | "profile" | "calendar" }) {
         subtitle="Всё важное в одном месте"
       />
       <div className="hub">
+        {kind === "plan" && <>
+          <a className="hub-link" href={githubProjectUrl} target="_blank" rel="noopener noreferrer">План в GitHub <ChevronRight size={19}/></a>
+          <a className="hub-link" href={githubIssuesUrl} target="_blank" rel="noopener noreferrer">Все задачи <ChevronRight size={19}/></a>
+        </>}
         {groups[kind].map(([key, title]) => (
           <NavLink to={key==='photos'?'/photos':`/module/${key}`} className="hub-link" key={key}>
             <span>{title}</span>
@@ -920,7 +880,7 @@ function CalendarAgenda(){
     const blob=new Blob([lines.join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'});
     const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='bloom-appointments.ics';link.click();URL.revokeObjectURL(url);
   }
-  return <><Header title="Календарь" subtitle="Предстоящие записи"/><div className="section-bar"><span>{events.length} записей</span><button className="primary small" onClick={exportIcs}>Экспорт ICS</button></div>{events.length?<div className="list">{events.map(row=><article className="list-row" key={row.id}><div><strong>{String(row.service)}</strong><div className="meta">{new Date(String(row.scheduled_start)).toLocaleString('ru-RU')}</div></div></article>)}</div>:<Empty text="Предстоящих записей пока нет."/>}<div className="hub" style={{marginTop:18}}><NavLink className="hub-link" to="/module/appointments">Управление записями <ChevronRight size={19}/></NavLink><NavLink className="hub-link" to="/module/tasks">Задачи <ChevronRight size={19}/></NavLink></div></>;
+  return <><Header title="Календарь" subtitle="Предстоящие записи"/><div className="section-bar"><span>{events.length} записей</span><button className="primary small" onClick={exportIcs}>Экспорт ICS</button></div>{events.length?<div className="list">{events.map(row=><article className="list-row" key={row.id}><div><strong>{String(row.service)}</strong><div className="meta">{new Date(String(row.scheduled_start)).toLocaleString('ru-RU')}</div></div></article>)}</div>:<Empty text="Предстоящих записей пока нет."/>}<div className="hub" style={{marginTop:18}}><NavLink className="hub-link" to="/module/appointments">Управление записями <ChevronRight size={19}/></NavLink><a className="hub-link" href={githubIssuesUrl} target="_blank" rel="noopener noreferrer">Задачи в GitHub <ChevronRight size={19}/></a></div></>;
 }
 function History() {
   const q = useRows("audit_events");
@@ -971,6 +931,7 @@ function Photos(){
 }
 function ModuleRoute() {
   const { name } = useParams();
+  if (name === "goals" || name === "tasks" || name === "programs" || name === "categories" || name === "milestones") return <Navigate to="/plan" replace />;
   return name && modules[name] ? (
     <ModuleList key={name} name={name} />
   ) : (
