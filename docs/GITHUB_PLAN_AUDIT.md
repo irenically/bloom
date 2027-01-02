@@ -11,17 +11,16 @@ Source of truth: the user's approved `Bloom — Hot Girl Project 2027 Финал
 | Hairdresser and manageable hairstyle | #18–21, #31 | Covered. Existing candidate and referral are in #19. |
 | Body care, manicure and pedicure | #22–25, #30–31 | Covered. Existing manicure continues; pedicure is only evaluated. |
 | Wardrobe and underwear | #26–29, #31 | Covered. January clothing refresh budget remains €0. |
-| Makeup inventory | #29 | Covered as a separate checklist within #29. No purchase or technique learning is planned. |
+| Makeup inventory | #32 | Covered independently from underwear, in Face & Makeup with Low priority. No purchase or technique learning is planned. |
 | 13 recurring habits and measures | #30 plus Bloom trackers | All 13 are enumerated in #30. Actual logs belong in Bloom; setup of the individual trackers is still outstanding. |
 | Deferred directions and month-end review | #31 | Covered as review decisions, not January execution tasks. |
 
-The 30 existing issues #2–31 were updated in place. There are six parent goals (#2, #8, #12, #18, #22, #26), 22 linked native sub-issues, and two standalone issues (#30–31). All 30 are in the private Project with Category, Priority, and relevant January start/due dates. The UI read-back confirmed every parent-child link. No new or duplicate issue was created. Issue #1 was already deleted before this audit (GitHub returned 410).
+The 30 existing issues #2–31 were updated in place. One new issue #32 was created after splitting the combined underwear/makeup task #29 into two independently completable plan sections. There are six parent goals (#2, #8, #12, #18, #22, #26), 22 linked native sub-issues, and three standalone issues (#30–32). All 31 are in the private Project with Category, Priority, native Type, and relevant January start/due dates. The UI read-back confirmed every parent-child link. No duplicate issue remains. Issue #1 was already deleted before this audit (GitHub returned 410).
 
 The issue bodies state concrete completion criteria and keep factual measurements, photos, medical details, visit outcomes, and spending in Bloom. Project dates for external visits are planning windows, not confirmed bookings. Estimated cost is left blank because the approved plan has no estimates. All statuses remain Todo/Backlog until the user actually reports progress.
 
 ## Remaining verification
 
-- Native issue types beyond Task/Bug/Feature are not configured. Goal/Research/Purchase/Review labels currently appear only in the old issue-body metadata or headings; the GitHub Type field is not yet a trustworthy classification.
-- Project views and automation rules need a final review. An unnamed `View 4` exists; it has not been deleted or renamed without checking its configuration.
+- Native issue types Goal, Task, Research, Purchase, and Review were assigned to all 31 issues. The Roadmap view was renamed from `View 4`, its empty `type:Goal` filter was removed, and its date range uses the existing Start date and Due date fields. The view showed all 30 original issues after saving; #32 was auto-added subsequently. `Next 30 days` and workflow rules still need a final review.
 - A secure server-side GitHub integration is needed to show private live issues inside Bloom and to update them from Bloom. The deployed static frontend currently opens GitHub directly.
 - Bloom still needs the individual recurring trackers from #30. The current generic habit and metric screens can store records but have not been seeded or verified against all 13 items.

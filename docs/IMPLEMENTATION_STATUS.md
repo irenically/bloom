@@ -6,13 +6,15 @@ Repository: `https://github.com/irenically/bloom` (public). GitHub Pages Actions
 
 ## GitHub planning remediation
 
-- [x] Compared the approved January attachment with all 30 existing issues #2–31. Coverage and remaining gaps are recorded in [GITHUB_PLAN_AUDIT.md](GITHUB_PLAN_AUDIT.md).
-- [x] Updated all 30 existing issue descriptions in place with actions and completion criteria; no duplicate issue created.
+- [x] Compared the approved January attachment with all 30 existing issues #2–31. Split the combined underwear/makeup task into #29 and new #32. Coverage and remaining gaps are recorded in [GITHUB_PLAN_AUDIT.md](GITHUB_PLAN_AUDIT.md).
+- [x] Updated all 30 existing issue descriptions in place with actions and completion criteria; added one distinct makeup issue #32.
 - [x] Set and read back Project Category, Priority, and relevant January start/due dates for all 30.
 - [x] Linked six goals to 22 existing sub-issues and verified the links in GitHub UI.
+- [x] Assigned native issue types to all 31 issues; repaired Roadmap's empty filter and configured its date fields.
 - [x] Listed all 13 recurring tracking items in #30 and added an explicit month-end review checklist to #31.
 - [x] Changed Bloom's primary planning links to the private GitHub Project and issue list; hid legacy Supabase plan CRUD routes. Personal tracking remains in Supabase.
-- [ ] Configure native GitHub issue types and finish Project view/workflow review.
+- [x] Pages workflow run `53265227773` completed successfully for the planning UI commit `2766bef`; the public `/bloom/` page loaded the Bloom login screen in the browser. Authenticated navigation was not tested.
+- [ ] Finish review of `Next 30 days`, Board, and Project automation rules.
 - [ ] Implement a secure authenticated read/write bridge for live private GitHub data within Bloom; direct GitHub links are the current working path.
 - [ ] Create or configure all individual recurring trackers from #30 in Bloom and verify end-to-end tracking.
 
