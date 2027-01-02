@@ -705,94 +705,37 @@ function Dashboard() {
     preferences = useRows("user_preferences");
   const savedTimeZone=String(preferences.data?.[0]?.time_zone||'Europe/Vilnius');
   const timeZone=validTimeZone(savedTimeZone)?savedTimeZone:'Europe/Vilnius';
+  const upcoming = (appointments.data || [])
+    .filter((appointment) => appointment.scheduled_start && String(appointment.scheduled_start) >= new Date().toISOString())
+    .sort((a, b) => String(a.scheduled_start).localeCompare(String(b.scheduled_start)))
+    .slice(0, 2);
+  const activeHabits = (habits.data || []).filter((habit) => habit.status === "active").slice(0, 4);
   return (
-    <>
-      <Header
-        title="Сегодня"
-        subtitle={new Intl.DateTimeFormat("ru-RU", {
-          dateStyle: "full",
-            timeZone,
-        }).format(new Date())}
-      />
-      <div className="hero">
-        <span className="eyebrow">ВАШ РИТМ</span>
-        <h2>Маленькие шаги создают большие перемены.</h2>
-        <p>Выбирайте то, что поддержит вас сегодня.</p>
-        <button
-          className="light-button"
-          onClick={() => window.open(githubProjectUrl, "_blank", "noopener,noreferrer")}
-        >
-          Открыть план <ChevronRight size={17} />
-        </button>
+    <div className="dashboard">
+      <header className="dashboard-head">
+        <div><span className="eyebrow">BLOOM · ВАШЕ ПРОСТРАНСТВО</span><h1>Сегодня — хороший день<br/>позаботиться о себе.</h1><p>{new Intl.DateTimeFormat("ru-RU", { dateStyle: "full", timeZone }).format(new Date())}</p></div>
+        <NavLink className="dashboard-avatar" to="/profile" aria-label="Открыть профиль"><CircleUserRound size={25}/></NavLink>
+      </header>
+      <div className="dashboard-layout">
+        <div className="dashboard-main">
+          <section className="glass-panel plan-focus">
+            <div className="panel-topline"><span className="eyebrow">ВАШ ПЛАН</span><span className="soft-pill">В своём ритме</span></div>
+            <h2>Что важно сегодня?</h2>
+            <p>Откройте актуальные задачи и выберите то, на что сейчас есть силы и время.</p>
+            <a className="dashboard-primary" href={githubProjectUrl} target="_blank" rel="noopener noreferrer">Посмотреть план <ChevronRight size={18}/></a>
+          </section>
+          <section className="glass-panel">
+            <div className="section-title"><h2>Мои привычки</h2><NavLink to="/module/habits">Все привычки <ChevronRight size={16}/></NavLink></div>
+            {activeHabits.length ? <div className="habit-stack">{activeHabits.map(habit=><div className="habit-line" key={habit.id}><span className="habit-ring"/><span>{String(habit.title)}</span></div>)}</div> : <div className="gentle-empty"><p>Пока нет активных привычек.</p><NavLink to="/module/habits">Добавить первую <ChevronRight size={15}/></NavLink></div>}
+          </section>
+        </div>
+        <div className="dashboard-side">
+          <section className="glass-panel quick-panel"><span className="eyebrow">БЫСТРЫЕ ДЕЙСТВИЯ</span><div className="quick-grid"><NavLink to="/module/metrics"><Plus size={18}/> Измерение</NavLink><NavLink to="/module/habit_logs"><Plus size={18}/> Отметить привычку</NavLink><NavLink to="/module/expenses"><Plus size={18}/> Расход</NavLink><NavLink to="/module/appointments"><Plus size={18}/> Запись</NavLink></div></section>
+          <section className="glass-panel"><div className="section-title"><h2>Ближайшее</h2><NavLink to="/calendar">Календарь <ChevronRight size={16}/></NavLink></div>{upcoming.length ? upcoming.map(appointment=><div className="upcoming-line" key={appointment.id}><span className="upcoming-date">{new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'short',timeZone}).format(new Date(String(appointment.scheduled_start)))}</span><div><strong>{String(appointment.service)}</strong><small>{new Intl.DateTimeFormat('ru-RU',{hour:'2-digit',minute:'2-digit',timeZone}).format(new Date(String(appointment.scheduled_start)))}</small></div></div>) : <div className="gentle-empty"><p>Записей пока нет.</p><NavLink to="/module/appointments">Добавить запись <ChevronRight size={15}/></NavLink></div>}</section>
+          <NavLink className="reflection-link" to="/module/reviews"><span>Небольшая пауза</span><strong>Как вы себя чувствуете?</strong><span>Открыть ревью <ChevronRight size={16}/></span></NavLink>
+        </div>
       </div>
-      <div className="dashboard-grid">
-        <section className="panel">
-          <div className="section-title">
-            <h2>На сегодня</h2>
-            <a href={githubIssuesUrl} target="_blank" rel="noopener noreferrer">Все задачи <ChevronRight size={15} /></a>
-          </div>
-          <p>Актуальный план и статусы задач хранятся в GitHub Project. Откройте проект, чтобы увидеть дела на сегодня.</p>
-        </section>
-        <section className="panel">
-          <div className="section-title">
-            <h2>Привычки</h2>
-            <NavLink to="/module/habits">
-              Открыть <ChevronRight size={15} />
-            </NavLink>
-          </div>
-          {habits.data
-            ?.filter((h) => h.status === "active")
-            .slice(0, 4)
-            .map((h) => (
-              <div className="item" key={h.id}>
-                <span className="dot sage" />
-                <strong>{String(h.title)}</strong>
-              </div>
-            ))}
-          {!habits.data?.length && (
-            <Empty text="Добавьте ритуал, который хочется повторять." />
-          )}
-        </section>
-        <section className="panel">
-          <div className="section-title">
-            <h2>Ближайшие записи</h2>
-            <NavLink to="/module/appointments">
-              Календарь <ChevronRight size={15} />
-            </NavLink>
-          </div>
-          {appointments.data
-            ?.filter(
-              (a) =>
-                a.scheduled_start &&
-                String(a.scheduled_start) >= new Date().toISOString(),
-            )
-            .slice(0, 3)
-            .map((a) => (
-              <div className="item" key={a.id}>
-                <span className="dot" />
-                <div>
-                  <strong>{String(a.service)}</strong>
-                  <small>
-                    {new Date(String(a.scheduled_start)).toLocaleString(
-                      "ru-RU",
-                    )}
-                  </small>
-                </div>
-              </div>
-            ))}
-          {!appointments.data?.length && (
-            <Empty text="Предстоящих записей пока нет." />
-          )}
-        </section>
-        <section className="panel">
-          <div className="section-title">
-            <h2>В фокусе</h2>
-            <a href={githubProjectUrl} target="_blank" rel="noopener noreferrer">Все цели <ChevronRight size={15} /></a>
-          </div>
-          <p>Цели и сроки января ведутся в GitHub. Личные результаты остаются здесь, в Bloom.</p>
-        </section>
-      </div>
-    </>
+    </div>
   );
 }
 function Hub({ kind }: { kind: "plan" | "progress" | "profile" | "calendar" }) {
@@ -803,19 +746,14 @@ function Hub({ kind }: { kind: "plan" | "progress" | "profile" | "calendar" }) {
     ],
     progress: [
       ["photos", "Фотографии"],
-      ["metric_definitions", "Мои метрики"],
       ["metrics", "Измерения"],
-      ["expenses", "Бюджет и расходы"],
-      ["budgets", "Бюджеты"],
+      ["expenses", "Расходы"],
       ["reviews", "Ревью"],
       ["products", "Мой уход"],
-      ["care_routines", "Ритуалы ухода"],
-      ["care_routine_steps", "Шаги ухода"],
     ],
     profile: [
       ["specialists", "Специалисты"],
       ["locations", "Места"],
-      ["appointments", "Записи"],
       ["visits", "История визитов"],
     ],
     calendar: [
