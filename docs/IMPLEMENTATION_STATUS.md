@@ -1,5 +1,13 @@
 # Implementation status
 
+## Authenticated GitHub plan on Pages — 2027-01-02
+
+- The dashboard reads the private plan from the Bloom Supabase project after sign-in, under a user-owned RLS policy. No GitHub issue titles or bodies are bundled into the public Pages assets.
+- A `github_issue_snapshots` table and owner-only SELECT policy were applied. The initial 31 issues were loaded and the row count verified; the anonymous role has no SELECT grant.
+- The existing GitHub Pages app retains its Supabase Auth flow and personal tracking screens. The plan is displayed directly on the dashboard instead of sending the user to GitHub.
+- The linked schedule is configured to refresh this private row every two hours; the first unattended run has not yet been observed.
+
+
 Last updated: 2027-01-02. The separate remote Bloom Supabase project has the initial and hardening migrations applied. The planning repository and Project were updated after user authorization.
 
 Repository: `https://github.com/irenically/bloom` (public). GitHub Pages Actions run `53205240684` succeeded for commit `03f5306`; the live page was not independently fetched. An earlier owner-only Sites deployment also exists. The separate Bloom Supabase project is `wacvrjqhcufytjohlzyh`. The user authorized pausing `poka-svezhee` to create it; that project remains paused.

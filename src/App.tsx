@@ -24,12 +24,11 @@ import {
 } from "lucide-react";
 import type { User } from "@supabase/supabase-js";
 import { configured, supabase } from "./lib/supabase";
+import GitHubPlan from "./GitHubPlan";
 import { localDate, moneyTotal, planSuggestions, validTimeZone, weeklyReview } from "./lib/domain";
 import { registerSW } from 'virtual:pwa-register';
 
 type Row = Record<string, unknown> & { id: string };
-const githubProjectUrl = import.meta.env.VITE_GITHUB_PROJECT_URL || "https://github.com/users/irenically/projects/1";
-const githubIssuesUrl = import.meta.env.VITE_GITHUB_ISSUES_URL || "https://github.com/irenically/hot-girl-project/issues";
 type Field = {
   key: string;
   label: string;
@@ -699,7 +698,7 @@ function ResetPassword(){
   async function submit(event:React.FormEvent){event.preventDefault();if(password.length<8){setMessage('Пароль должен содержать не менее 8 символов.');return}const result=await supabase?.auth.updateUser({password});setMessage(result?.error?.message||'Пароль обновлён. Теперь можно продолжить.');}
   return <main className="auth"><div className="auth-card"><h1>Новый пароль</h1><form onSubmit={submit}><label>Новый пароль<input type="password" autoComplete="new-password" required minLength={8} value={password} onChange={event=>setPassword(event.target.value)}/></label><button className="primary" type="submit">Сохранить пароль</button></form>{message&&<p role="status">{message}</p>}</div></main>
 }
-function Dashboard() {
+function Dashboard({userId}:{userId:string}) {
   const habits = useRows("habits"),
     appointments = useRows("appointments"),
     preferences = useRows("user_preferences");
@@ -716,14 +715,9 @@ function Dashboard() {
         <div><span className="eyebrow">BLOOM · ВАШЕ ПРОСТРАНСТВО</span><h1>Сегодня — хороший день<br/>позаботиться о себе.</h1><p>{new Intl.DateTimeFormat("ru-RU", { dateStyle: "full", timeZone }).format(new Date())}</p></div>
         <NavLink className="dashboard-avatar" to="/profile" aria-label="Открыть профиль"><CircleUserRound size={25}/></NavLink>
       </header>
+      <GitHubPlan userId={userId}/>
       <div className="dashboard-layout">
         <div className="dashboard-main">
-          <section className="glass-panel plan-focus">
-            <div className="panel-topline"><span className="eyebrow">ВАШ ПЛАН</span><span className="soft-pill">В своём ритме</span></div>
-            <h2>Что важно сегодня?</h2>
-            <p>Откройте актуальные задачи и выберите то, на что сейчас есть силы и время.</p>
-            <a className="dashboard-primary" href={githubProjectUrl} target="_blank" rel="noopener noreferrer">Посмотреть план <ChevronRight size={18}/></a>
-          </section>
           <section className="glass-panel">
             <div className="section-title"><h2>Мои привычки</h2><NavLink to="/module/habits">Все привычки <ChevronRight size={16}/></NavLink></div>
             {activeHabits.length ? <div className="habit-stack">{activeHabits.map(habit=><div className="habit-line" key={habit.id}><span className="habit-ring"/><span>{String(habit.title)}</span></div>)}</div> : <div className="gentle-empty"><p>Пока нет активных привычек.</p><NavLink to="/module/habits">Добавить первую <ChevronRight size={15}/></NavLink></div>}
@@ -775,8 +769,7 @@ function Hub({ kind }: { kind: "plan" | "progress" | "profile" | "calendar" }) {
       />
       <div className="hub">
         {kind === "plan" && <>
-          <a className="hub-link" href={githubProjectUrl} target="_blank" rel="noopener noreferrer">План в GitHub <ChevronRight size={19}/></a>
-          <a className="hub-link" href={githubIssuesUrl} target="_blank" rel="noopener noreferrer">Все задачи <ChevronRight size={19}/></a>
+          <NavLink className="hub-link" to="/">План проекта на главной <ChevronRight size={19}/></NavLink>
         </>}
         {groups[kind].map(([key, title]) => (
           <NavLink to={key==='photos'?'/photos':`/module/${key}`} className="hub-link" key={key}>
@@ -818,7 +811,7 @@ function CalendarAgenda(){
     const blob=new Blob([lines.join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'});
     const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='bloom-appointments.ics';link.click();URL.revokeObjectURL(url);
   }
-  return <><Header title="Календарь" subtitle="Предстоящие записи"/><div className="section-bar"><span>{events.length} записей</span><button className="primary small" onClick={exportIcs}>Экспорт ICS</button></div>{events.length?<div className="list">{events.map(row=><article className="list-row" key={row.id}><div><strong>{String(row.service)}</strong><div className="meta">{new Date(String(row.scheduled_start)).toLocaleString('ru-RU')}</div></div></article>)}</div>:<Empty text="Предстоящих записей пока нет."/>}<div className="hub" style={{marginTop:18}}><NavLink className="hub-link" to="/module/appointments">Управление записями <ChevronRight size={19}/></NavLink><a className="hub-link" href={githubIssuesUrl} target="_blank" rel="noopener noreferrer">Задачи в GitHub <ChevronRight size={19}/></a></div></>;
+  return <><Header title="Календарь" subtitle="Предстоящие записи"/><div className="section-bar"><span>{events.length} записей</span><button className="primary small" onClick={exportIcs}>Экспорт ICS</button></div>{events.length?<div className="list">{events.map(row=><article className="list-row" key={row.id}><div><strong>{String(row.service)}</strong><div className="meta">{new Date(String(row.scheduled_start)).toLocaleString('ru-RU')}</div></div></article>)}</div>:<Empty text="Предстоящих записей пока нет."/>}<div className="hub" style={{marginTop:18}}><NavLink className="hub-link" to="/module/appointments">Управление записями <ChevronRight size={19}/></NavLink><NavLink className="hub-link" to="/">План проекта на главной <ChevronRight size={19}/></NavLink></div></>;
 }
 function History() {
   const q = useRows("audit_events");
@@ -927,7 +920,7 @@ export default function App() {
           </div>
         )}
         <Routes>
-          <Route path="/" element={<Dashboard />} />
+          <Route path="/" element={<Dashboard userId={user.id}/>} />
           <Route path="/plan" element={<Hub kind="plan" />} />
           <Route path="/calendar" element={<CalendarAgenda />} />
           <Route path="/progress" element={<Hub kind="progress" />} />
